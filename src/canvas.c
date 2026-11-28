@@ -2,9 +2,14 @@
 
 #include <stdlib.h>
 #include <raylib.h>
+#include <assert.h>
 
 CGFS_Canvas* canvas_create(int width, int height) {
     CGFS_Canvas* canvas = malloc(sizeof(CGFS_Canvas));
+    if (!canvas) {
+        return NULL;
+    }
+
     canvas->width = width;
     canvas->height = height;
 
@@ -15,6 +20,8 @@ CGFS_Canvas* canvas_create(int width, int height) {
 }
 
 void canvas_destroy(CGFS_Canvas** canvas) {
+    assert(canvas && *canvas);
+
     CloseWindow();
 
     free(*canvas);
@@ -22,6 +29,8 @@ void canvas_destroy(CGFS_Canvas** canvas) {
 }
 
 bool canvas_update(CGFS_Canvas* canvas) {
+    assert(canvas);
+
     if (canvas->began_drawing) {
         DrawFPS(4, 4);
         EndDrawing();
@@ -37,6 +46,8 @@ bool canvas_update(CGFS_Canvas* canvas) {
 }
 
 void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned int color) {
+    assert(canvas);
+    
     x = x + canvas->width / 2;
     y = -y + canvas->height / 2;
     DrawPixel(

@@ -4,7 +4,7 @@ project(cgfs C)
 
 add_subdirectory(third_party/raylib)
 
-add_executable(cgfs src/main.c src/canvas.c)
+add_executable(cgfs src/main.c src/canvas.c src/rt.c src/vec.c)
 
 target_compile_features(cgfs PRIVATE c_std_23)
 set_target_properties(cgfs PROPERTIES

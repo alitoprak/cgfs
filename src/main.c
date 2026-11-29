@@ -1,7 +1,21 @@
 #include "canvas.h"
+#include "rt.h"
 
 const int k_canvas_width = 1280;
 const int k_canvas_height = 720;
+
+typedef struct CGFS_Camera {
+    CGFS_Vec3 position;
+} CGFS_Camera;
+
+typedef struct CGFS_Viewport {
+    float width, height;
+    float distance;
+} CGFS_Viewport;
+
+CGFS_Vec3 canvas_to_viewport_coordinates(const CGFS_Camera* camera, int canvas_x, int canvas_y, const CGFS_Viewport* viewport) {
+    return MAKE_VEC3(camera->position.x + canvas_x * viewport->width / k_canvas_width, camera->position.y + canvas_y * viewport->height / k_canvas_height, camera->position.z + viewport->distance);
+}
 
 int main(int arg_count, char** args) {
     CGFS_Canvas* canvas = canvas_create(k_canvas_width, k_canvas_height);
@@ -9,8 +23,45 @@ int main(int arg_count, char** args) {
         return 1;
     }
 
+    CGFS_Camera camera = (CGFS_Camera){
+        .position = MAKE_VEC3(0.0f, 0.0f, 0.0f)
+    };
+
+    CGFS_Viewport viewport = (CGFS_Viewport){
+        .width = 1.0f,
+        .height = 1.0f,
+        .distance = 1.0f
+    };
+
+    CGFS_Sphere sphere[] = {
+        (CGFS_Sphere){
+            .center = MAKE_VEC3(-2.5f, 0.0f, 10.0f),
+            .radius = 0.33f,
+            .color = 0xFF0000FF
+        },
+        (CGFS_Sphere){
+            .center = MAKE_VEC3(0.0f, 0.0f, 10.0f),
+            .radius = 0.66f,
+            .color = 0x00FF00FF
+        },
+        (CGFS_Sphere){
+            .center = MAKE_VEC3(2.5f, 0.0f, 10.0f),
+            .radius = 0.99f,
+            .color = 0x0000FFFF
+        }
+    };
+
     while (canvas_update(canvas)) {
-        
+        for (int canvas_y = -k_canvas_height / 2; canvas_y < k_canvas_height / 2; canvas_y++) {
+            for (int canvas_x = -k_canvas_width / 2; canvas_x < k_canvas_width / 2; canvas_x++) {
+                CGFS_Vec3 ray_target = canvas_to_viewport_coordinates(&camera, canvas_x, canvas_y, &viewport);
+                CGFS_Ray ray = (CGFS_Ray){
+                    .start = camera.position,
+                    .direction = vec3_sub(ray_target, camera.position)
+                };
+                canvas_put_pixel(canvas, canvas_x, canvas_y, ray_trace_sphere(&ray, sphere, 3));
+            }
+        }
     }
     
     canvas_destroy(&canvas);

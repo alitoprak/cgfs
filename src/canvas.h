@@ -4,6 +4,8 @@
 typedef struct CGFS_Canvas {
     int width, height;
     bool began_drawing;
+    struct Image* image;
+    struct Texture* texture;
 } CGFS_Canvas;
 
 CGFS_Canvas* canvas_create(int width, int height);

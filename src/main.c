@@ -52,7 +52,7 @@ int main(int arg_count, char** args) {
     };
 
     while (canvas_update(canvas)) {
-        for (int canvas_y = -k_canvas_height / 2; canvas_y < k_canvas_height / 2; canvas_y++) {
+        for (int canvas_y = -k_canvas_height / 2 + 1; canvas_y < k_canvas_height / 2; canvas_y++) {
             for (int canvas_x = -k_canvas_width / 2; canvas_x < k_canvas_width / 2; canvas_x++) {
                 CGFS_Vec3 ray_target = canvas_to_viewport_coordinates(&camera, canvas_x, canvas_y, &viewport);
                 CGFS_Ray ray = (CGFS_Ray){

@@ -12,6 +12,6 @@ CGFS_Canvas* canvas_create(int width, int height);
 void canvas_destroy(CGFS_Canvas** canvas);
 
 bool canvas_update(CGFS_Canvas* canvas);
-void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned int color);
+void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 
 #endif

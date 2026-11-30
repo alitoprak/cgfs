@@ -33,21 +33,37 @@ int main(int arg_count, char** args) {
         .distance = 1.0f
     };
 
+    CGFS_AmbientLight ambient_light = (CGFS_AmbientLight){
+        .intensity = 0.2f
+    };
+
+    CGFS_PointLight point_lights[] = {
+        (CGFS_PointLight){
+            .intensity = 1.0f,
+            .position = MAKE_VEC3(0.0f, -2.5f, 10.0f)
+        }
+    };
+
+    CGFS_DirectionalLight directional_light = (CGFS_DirectionalLight){
+        .intensity = 1.0f,
+        .direction = MAKE_VEC3(-1.0f, 1.0f, 0.0f)
+    };
+
     CGFS_Sphere sphere[] = {
         (CGFS_Sphere){
             .center = MAKE_VEC3(-2.5f, 0.0f, 10.0f),
             .radius = 0.33f,
-            .color = 0xFF0000FF
+            .color = (CGFS_Color){255, 0, 0, 255}
         },
         (CGFS_Sphere){
             .center = MAKE_VEC3(0.0f, 0.0f, 10.0f),
             .radius = 0.66f,
-            .color = 0x00FF00FF
+            .color = (CGFS_Color){0, 255, 0, 255}
         },
         (CGFS_Sphere){
             .center = MAKE_VEC3(2.5f, 0.0f, 10.0f),
             .radius = 0.99f,
-            .color = 0x0000FFFF
+            .color = (CGFS_Color){0, 0, 255, 255}
         }
     };
 
@@ -59,7 +75,8 @@ int main(int arg_count, char** args) {
                     .start = camera.position,
                     .direction = vec3_sub(ray_target, camera.position)
                 };
-                canvas_put_pixel(canvas, canvas_x, canvas_y, ray_trace_sphere(&ray, sphere, 3));
+                CGFS_Color ray_trace_result = ray_trace_sphere(&ray, &ambient_light, point_lights, 1, &directional_light, sphere, 3);
+                canvas_put_pixel(canvas, canvas_x, canvas_y, ray_trace_result.r, ray_trace_result.g, ray_trace_result.b, ray_trace_result.a);
             }
         }
     }

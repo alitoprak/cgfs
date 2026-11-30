@@ -69,7 +69,7 @@ bool canvas_update(CGFS_Canvas* canvas) {
     return !WindowShouldClose();
 }
 
-void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned int color) {
+void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     assert(canvas);
     
     x = x + canvas->width / 2;
@@ -78,9 +78,9 @@ void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned int color) {
     assert(y >= 0 || y < canvas->height);
 
     ((Color*)canvas->image->data)[y * canvas->width + x] = (Color){
-        .r = (color & 0xFF000000) >> 24,
-        .g = (color & 0x00FF0000) >> 16,
-        .b = (color & 0x0000FF00) >> 8,
-        .a = (color & 0x000000FF),
+        .r = r,
+        .g = g,
+        .b = b,
+        .a = a
     };
 }

@@ -1,8 +1,8 @@
 #include "canvas.h"
 #include "rt.h"
 
-const int k_canvas_width = 1280;
-const int k_canvas_height = 720;
+const int k_canvas_width = 1024;
+const int k_canvas_height = 1024;
 
 typedef struct CGFS_Camera {
     CGFS_Vec3 position;
@@ -39,31 +39,40 @@ int main(int arg_count, char** args) {
 
     CGFS_PointLight point_lights[] = {
         (CGFS_PointLight){
-            .intensity = 1.0f,
-            .position = MAKE_VEC3(0.0f, -2.5f, 10.0f)
+            .intensity = 0.6f,
+            .position = MAKE_VEC3(2.0f, 1.0f, 0.0f)
         }
     };
 
     CGFS_DirectionalLight directional_light = (CGFS_DirectionalLight){
-        .intensity = 1.0f,
-        .direction = MAKE_VEC3(-1.0f, 1.0f, 0.0f)
+        .intensity = 0.2f,
+        .direction = MAKE_VEC3(1.0f, 4.0f, 4.0f)
     };
 
     CGFS_Sphere sphere[] = {
         (CGFS_Sphere){
-            .center = MAKE_VEC3(-2.5f, 0.0f, 10.0f),
-            .radius = 0.33f,
-            .color = (CGFS_Color){255, 0, 0, 255}
+            .center = MAKE_VEC3(0.0f, -1.0f, 3.0f),
+            .radius = 1.0f,
+            .color = (CGFS_Color){255, 0, 0, 255},
+            .specular = 500
         },
         (CGFS_Sphere){
-            .center = MAKE_VEC3(0.0f, 0.0f, 10.0f),
-            .radius = 0.66f,
-            .color = (CGFS_Color){0, 255, 0, 255}
+            .center = MAKE_VEC3(2.0f, 0.0f, 4.0f),
+            .radius = 1.0f,
+            .color = (CGFS_Color){0, 255, 0, 255},
+            .specular = 500
         },
         (CGFS_Sphere){
-            .center = MAKE_VEC3(2.5f, 0.0f, 10.0f),
-            .radius = 0.99f,
-            .color = (CGFS_Color){0, 0, 255, 255}
+            .center = MAKE_VEC3(-2.0f, 0.0f, 4.0f),
+            .radius = 1.0f,
+            .color = (CGFS_Color){0, 0, 255, 255},
+            .specular = 10
+        },
+        (CGFS_Sphere){
+            .center = MAKE_VEC3(0.0f, -5001.0f, 0.0f),
+            .radius = 5000.0f,
+            .color = (CGFS_Color){255, 255, 0, 255},
+            .specular = 1000
         }
     };
 
@@ -75,7 +84,7 @@ int main(int arg_count, char** args) {
                     .start = camera.position,
                     .direction = vec3_sub(ray_target, camera.position)
                 };
-                CGFS_Color ray_trace_result = ray_trace_sphere(&ray, &ambient_light, point_lights, 1, &directional_light, sphere, 3);
+                CGFS_Color ray_trace_result = ray_trace_sphere(&ray, &ambient_light, point_lights, 1, &directional_light, sphere, 4);
                 canvas_put_pixel(canvas, canvas_x, canvas_y, ray_trace_result.r, ray_trace_result.g, ray_trace_result.b, ray_trace_result.a);
             }
         }

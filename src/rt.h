@@ -30,6 +30,7 @@ typedef struct CGFS_Sphere {
     CGFS_Vec3 center;
     float radius;
     CGFS_Color color;
+    float specular;
 } CGFS_Sphere;
 
 CGFS_Color ray_trace_sphere(CGFS_Ray* ray, CGFS_AmbientLight* ambient_light, CGFS_PointLight* point_lights, size_t point_light_count, CGFS_DirectionalLight* directional_light, CGFS_Sphere* spheres, size_t sphere_count);

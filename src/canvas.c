@@ -73,9 +73,9 @@ void canvas_put_pixel(CGFS_Canvas* canvas, int x, int y, unsigned char r, unsign
     assert(canvas);
     
     x = x + canvas->width / 2;
-    assert(x >= 0 || x < canvas->width);
+    assert(x >= 0 && x < canvas->width);
     y = -y + canvas->height / 2;
-    assert(y >= 0 || y < canvas->height);
+    assert(y >= 0 && y < canvas->height);
 
     ((Color*)canvas->image->data)[y * canvas->width + x] = (Color){
         .r = r,
